@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./script.js" defer></script>
+
+  <title>Frontend Mentor | Tip Calculator App</title>
+</head>
+
+<body>
+  <main class="page">
+    <img src="./images/logo.svg" alt="Splitter" class="page__logo" />
+
+    <form class="calculator" id="calculator" novalidate>
+      <section class="calculator__controls" aria-label="Tip calculator inputs">
+        <div class="field">
+          <label class="field__label" for="bill">Bill</label>
+
+          <div class="input-control">
+            <img src="./images/icon-dollar.svg" alt="" aria-hidden="true" class="input-control__icon" />
+            <input
+              class="input-control__input"
+              type="number"
+              id="bill"
+              name="bill"
+              min="0"
+              step="0.01"
+              inputmode="decimal"
+              placeholder="0"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+
+        <fieldset class="field">
+          <legend class="field__label">Select Tip %</legend>
+
+          <div class="tip-grid" role="radiogroup" aria-label="Select tip percentage">
+            <label class="tip-option">
+              <input type="radio" name="tip" value="5" />
+              <span>5%</span>
+            </label>
+
+            <label class="tip-option">
+              <input type="radio" name="tip" value="10" />
+              <span>10%</span>
+            </label>
+
+            <label class="tip-option">
+              <input type="radio" name="tip" value="15" />
+              <span>15%</span>
+            </label>
+
+            <label class="tip-option">
+              <input type="radio" name="tip" value="25" />
+              <span>25%</span>
+            </label>
+
+            <label class="tip-option">
+              <input type="radio" name="tip" value="50" />
+              <span>50%</span>
+            </label>
+
+            <input
+              class="tip-grid__custom"
+              type="number"
+              id="custom-tip"
+              name="customTip"
+              min="0"
+              step="1"
+              inputmode="numeric"
+              placeholder="Custom"
+              autocomplete="off"
+              aria-label="Custom tip percentage"
+            />
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <div class="field__row">
+            <label class="field__label" for="people">Number of People</label>
+            <span class="field__error" id="people-error" aria-live="polite"></span>
+          </div>
+
+          <div class="input-control">
+            <img src="./images/icon-person.svg" alt="" aria-hidden="true" class="input-control__icon" />
+            <input
+              class="input-control__input"
+              type="number"
+              id="people"
+              name="people"
+              min="0"
+              step="1"
+              inputmode="numeric"
+              placeholder="0"
+              autocomplete="off"
+              aria-describedby="people-error"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section class="calculator__results" aria-label="Calculation results">
+        <div class="result">
+          <div>
+            <p class="result__title">Tip Amount</p>
+            <p class="result__subtitle">/ person</p>
+          </div>
+
+          <output class="result__value" id="tip-amount" for="bill people custom-tip">$0.00</output>
+        </div>
+
+        <div class="result">
+          <div>
+            <p class="result__title">Total</p>
+            <p class="result__subtitle">/ person</p>
+          </div>
+
+          <output class="result__value" id="total-amount" for="bill people custom-tip">$0.00</output>
+        </div>
+
+        <button class="calculator__reset" type="reset" id="reset-button" disabled>
+          Reset
+        </button>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
