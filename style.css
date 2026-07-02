@@ -1,0 +1,345 @@
+:root {
+  --green-400: hsl(172, 67%, 45%);
+  --green-900: hsl(183, 100%, 15%);
+
+  --grey-500: hsl(186, 14%, 43%);
+  --grey-400: hsl(184, 14%, 56%);
+  --grey-200: hsl(185, 41%, 84%);
+  --grey-100: hsl(185, 38%, 94%);
+  --grey-50: hsl(189, 47%, 97%);
+
+  --white: hsl(0, 100%, 100%);
+  --error: hsl(13, 70%, 61%);
+
+  --font-main: "Space Mono", monospace;
+
+  --radius-sm: 0.3125rem;
+  --radius-md: 0.9375rem;
+  --radius-lg: 1.5625rem;
+
+  --shadow-card: 0 2rem 4rem hsl(186 38% 50% / 0.22);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 20rem;
+  min-height: 100%;
+  font-family: var(--font-main);
+  font-weight: 700;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--grey-200);
+  color: var(--green-900);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+input {
+  width: 100%;
+  border: 0;
+}
+
+input:focus-visible,
+button:focus-visible {
+  outline: 0.1875rem solid var(--green-400);
+  outline-offset: 0.1875rem;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: start;
+  padding-block-start: clamp(3.125rem, 10vw, 10.25rem);
+}
+
+.page__logo {
+  width: 5.4375rem;
+  height: auto;
+  margin-block-end: clamp(2.5rem, 6vw, 5.5rem);
+}
+
+.calculator {
+  width: min(100%, 57.5rem);
+  display: grid;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.calculator__controls {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.calculator__results {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+  min-height: 16.0625rem;
+  padding: 2.3125rem 1.5rem 1.5rem;
+  background: var(--green-900);
+  border-radius: var(--radius-md);
+}
+
+.field {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.field__label,
+.field__error {
+  display: block;
+  margin-block-end: 0.375rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.field__label {
+  color: var(--grey-500);
+}
+
+.field__error {
+  color: var(--error);
+  text-align: right;
+}
+
+.input-control {
+  position: relative;
+}
+
+.input-control__icon {
+  position: absolute;
+  top: 50%;
+  left: 1.1875rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.input-control__input {
+  height: 3rem;
+  padding: 0 1.0625rem 0 2.875rem;
+  border: 0.125rem solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--grey-50);
+  color: var(--green-900);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: right;
+}
+
+.input-control__input::placeholder {
+  color: var(--grey-400);
+  opacity: 1;
+}
+
+.input-control__input:hover,
+.input-control__input:focus {
+  border-color: var(--green-400);
+  outline: none;
+}
+
+.input-control__input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.tip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.tip-option {
+  display: block;
+  cursor: pointer;
+}
+
+.tip-option input {
+  position: absolute;
+  width: 0.0625rem;
+  height: 0.0625rem;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.tip-option span,
+.tip-grid__custom {
+  display: grid;
+  place-items: center;
+  min-height: 3rem;
+  border-radius: var(--radius-sm);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.tip-option span {
+  background: var(--green-900);
+  color: var(--white);
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.tip-option:hover span,
+.tip-option input:focus-visible + span {
+  background: hsl(173, 61%, 77%);
+  color: var(--green-900);
+}
+
+.tip-option input:checked + span {
+  background: var(--green-400);
+  color: var(--green-900);
+}
+
+.tip-grid__custom {
+  padding-inline: 1rem;
+  border: 0.125rem solid transparent;
+  background: var(--grey-50);
+  color: var(--green-900);
+  text-align: right;
+}
+
+.tip-grid__custom::placeholder {
+  color: var(--grey-500);
+  opacity: 1;
+  text-align: center;
+}
+
+.tip-grid__custom:hover,
+.tip-grid__custom:focus {
+  border-color: var(--green-400);
+  outline: none;
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.result__title,
+.result__subtitle,
+.result__value {
+  margin: 0;
+}
+
+.result__title {
+  color: var(--white);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.result__subtitle {
+  color: var(--grey-400);
+  font-size: 0.8125rem;
+  line-height: 1.46;
+}
+
+.result__value {
+  color: var(--green-400);
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.3;
+  letter-spacing: -0.0625rem;
+  text-align: right;
+}
+
+.calculator__reset {
+  align-self: end;
+  min-height: 3rem;
+  margin-block-start: auto;
+  border-radius: var(--radius-sm);
+  background: var(--green-400);
+  color: var(--green-900);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    background-color 160ms ease,
+    opacity 160ms ease;
+}
+
+.calculator__reset:hover,
+.calculator__reset:focus-visible {
+  background: hsl(173, 61%, 77%);
+}
+
+.calculator__reset:disabled {
+  cursor: not-allowed;
+  opacity: 0.25;
+}
+
+@media (max-width: 47.9375rem) {
+  .page {
+    padding-block-start: 3.125rem;
+  }
+
+  .calculator {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .calculator {
+    grid-template-columns: minmax(0, 1fr) minmax(21rem, 25.8125rem);
+  }
+
+  .calculator__controls {
+    padding: 0.8125rem 1rem 1rem;
+  }
+
+  .calculator__results {
+    min-height: 26.0625rem;
+    padding: 2.5rem;
+  }
+
+  .tip-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 0.875rem;
+  }
+
+  .calculator__reset {
+    margin-block-start: 7.625rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
